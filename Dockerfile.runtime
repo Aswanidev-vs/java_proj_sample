@@ -1,0 +1,12 @@
+
+FROM eclipse-temurin:8-jre
+
+WORKDIR /app
+
+COPY target/dependency/webapp-runner.jar /app/webapp-runner.jar
+
+COPY target/java-tomcat-maven-example.war /app/application.war
+
+EXPOSE 8080
+
+CMD ["java", "-jar", "/app/webapp-runner.jar", "--port", "8080", "/app/application.war"]

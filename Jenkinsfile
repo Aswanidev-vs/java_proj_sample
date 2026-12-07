@@ -1,39 +1,82 @@
-pipeline{
-    agent{
-        label 'node1'
+
+pipeline {
+    agent any
+
+    options {
+        timestamps()
     }
-    options{
-        skipDefaultCheckout(true)
-    }
-    tools{
-        maven "maven123"
-    }
-    stages{
-        stage("build"){
-            steps{
+
+    stages {
+
+        stage('Checkout') {
+            steps {
                 checkout scm
-                echo "this is build stage"
-                sh "mvn clean package"
             }
         }
-        stage("deploy"){
-            steps{
-                echo "this is deploy stage"
-                sh """
-                    mkdir -p extract
-                    cp target/java-tomcat-maven-example.war extract
-                    cd extract
-                    jar -xvf java-tomcat-maven-example.war
-                    rm -rf java-tomcat-maven-example.war
-                    sudo rm -rf /opt/tomcat/myapp_dir/*
-                    sudo mv * /opt/tomcat/myapp_dir/
-                    sudo systemctl restart tomcat.service
-                """
+
+        stage('Build') {
+            steps {
+                echo 'Building Java application with Maven'
+
+                sh 'mvn -B clean package'
             }
         }
-        stage(clean){
-            steps{
-            sh 'rm -rf extract'
+
+        stage('Verify Build') {
+            steps {
+                sh '''
+                    test -f target/java-tomcat-maven-example.war
+                    test -f target/dependency/webapp-runner.jar
+
+                    echo "WAR and webapp-runner found successfully"
+                '''
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                sh '''
+                    set -eu
+
+                    RELEASE="release-${BUILD_NUMBER}"
+                    TEMP_DIR="/deployment/${RELEASE}.tmp"
+                    FINAL_DIR="/deployment/${RELEASE}"
+
+                    mkdir -p "$TEMP_DIR"
+
+                    cp target/java-tomcat-maven-example.war \
+                       "$TEMP_DIR/application.war"
+
+                    cp target/dependency/webapp-runner.jar \
+                       "$TEMP_DIR/webapp-runner.jar"
+
+                    mv "$TEMP_DIR" "$FINAL_DIR"
+
+                    echo "$RELEASE" > /deployment/current.tmp
+                    mv /deployment/current.tmp /deployment/current
+
+                    echo "Published $RELEASE"
+                '''
+            }
+        }
+
+        stage('Verify Deployment') {
+            steps {
+                sh '''
+                    set -eu
+
+                    for i in $(seq 1 30); do
+                        if curl -fsS http://java-app:8080/ > /dev/null; then
+                            echo "Application is responding!"
+                            exit 0
+                        fi
+
+                        sleep 2
+                    done
+
+                    echo "Application did not respond in time"
+                    exit 1
+                '''
             }
         }
     }
