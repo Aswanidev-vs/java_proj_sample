@@ -6,6 +6,12 @@ pipeline {
         timestamps()
     }
 
+    environment {
+        APP_IMAGE = 'java-webapp:latest'
+        APP_CONTAINER = 'java-app'
+        APP_PORT = '8080'
+    }
+
     stages {
 
         stage('Checkout') {
@@ -33,29 +39,25 @@ pipeline {
             }
         }
 
+        stage('Build Docker Image') {
+            steps {
+                sh "docker build --no-cache -f Dockerfile.runtime -t ${APP_IMAGE} ."
+            }
+        }
+
         stage('Deploy') {
             steps {
                 sh '''
                     set -eu
 
-                    RELEASE="release-${BUILD_NUMBER}"
-                    TEMP_DIR="/deployment/${RELEASE}.tmp"
-                    FINAL_DIR="/deployment/${RELEASE}"
+                    docker rm -f "$APP_CONTAINER" 2>/dev/null || true
 
-                    mkdir -p "$TEMP_DIR"
-
-                    cp target/java-tomcat-maven-example.war \
-                       "$TEMP_DIR/application.war"
-
-                    cp target/dependency/webapp-runner.jar \
-                       "$TEMP_DIR/webapp-runner.jar"
-
-                    mv "$TEMP_DIR" "$FINAL_DIR"
-
-                    echo "$RELEASE" > /deployment/current.tmp
-                    mv /deployment/current.tmp /deployment/current
-
-                    echo "Published $RELEASE"
+                    docker run -d \
+                        --name "$APP_CONTAINER" \
+                        --network devops-lab \
+                        --restart unless-stopped \
+                        -p 127.0.0.1:8080:8080 \
+                        "$APP_IMAGE"
                 '''
             }
         }
@@ -75,6 +77,7 @@ pipeline {
                     done
 
                     echo "Application did not respond in time"
+                    docker logs "$APP_CONTAINER" || true
                     exit 1
                 '''
             }

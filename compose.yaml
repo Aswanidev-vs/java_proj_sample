@@ -16,6 +16,20 @@ services:
     networks:
       - devops-lab
 
+  java-app:
+    build:
+      context: .
+      dockerfile: Dockerfile.runtime
+    image: java-webapp:latest
+    container_name: java-app
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:8080:8080"
+
+    networks:
+      - devops-lab
+
 volumes:
   jenkins_data:
 

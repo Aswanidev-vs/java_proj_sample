@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muse Ember 1.1 — the 1M seam | Meta model release, visualised</title>
+<meta name="description" content="Meta released Muse Ember 1.1 on 8 December 2026: its smallest, most efficient model, now smarter at about half the cost per task, with flat pricing out to a 1,048,576-token context. Figures from Meta's research and developer posts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23171210'/%3E%3Ccircle cx='16' cy='20' r='5' fill='%23FF5A26'/%3E%3Ccircle cx='10' cy='12' r='2' fill='%23FFB199'/%3E%3Ccircle cx='23' cy='9' r='1.6' fill='%23FFB199'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#descent">Skip to the cost instrument</a>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Muse Ember 1.1 — back to top">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span>Muse Ember <strong>1.1</strong></span>
+  </a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="#swarm">The job</a>
+    <a href="#descent">Cost curve</a>
+    <a href="#benchmarks">Benchmarks</a>
+    <a href="#build">Build</a>
+  </nav>
+  <p class="topbar-depth" aria-hidden="true">depth <span id="depth-readout">surface</span></p>
+</header>
+
+<nav class="depth-rail" aria-label="Context depth">
+  <span class="rail-title">tokens</span>
+  <a href="#top" data-depth-link="surface">0</a>
+  <a href="#swarm" data-depth-link="32K">32K</a>
+  <a href="#descent" data-depth-link="256K">256K</a>
+  <a href="#benchmarks" data-depth-link="512K">512K</a>
+  <a href="#recipes" data-depth-link="768K">768K</a>
+  <a href="#build" data-depth-link="1M">1M</a>
+</nav>
+
+<main id="top">
+  <!-- ══════════ SURFACE ══════════ -->
+  <section class="hero" data-depth="surface" aria-labelledby="hero-title">
+    <canvas id="ember-canvas" aria-hidden="true"></canvas>
+    <div class="hero-inner">
+      <p class="instrument-tag"><span class="pulse-dot" aria-hidden="true"></span> Meta · Muse family · 8 Dec 2026</p>
+      <h1 id="hero-title">
+        <span class="sr-only">Muse Ember 1.1</span>
+        <span class="hero-word" aria-hidden="true">Ember</span>
+        <span class="hero-word hero-word-version" aria-hidden="true">1.1</span>
+      </h1>
+      <p class="hero-lead">Meta&rsquo;s smallest, most efficient model — <strong>smarter across agents, coding and multimodal work, at about half the cost per task</strong>. And it charges the same per token at a million tokens of context as at thirty-two thousand.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#descent">Work the cost curve</a>
+        <a class="btn btn-ghost" href="#benchmarks">See the benchmark table</a>
+      </div>
+      <p class="hero-hint">Move through the sparks. They link only to their nearest neighbours — sparse, like the attention that makes this model cheap.</p>
+    </div>
+    <dl class="hero-stats">
+      <div><dt>Context window</dt><dd><span class="mono" data-count="1048576">1,048,576</span><span class="unit"> tokens</span></dd></div>
+      <div><dt>Price after free week</dt><dd><span class="mono">$0.07</span><span class="unit"> in · </span><span class="mono">$0.35</span><span class="unit"> out / 1M</span></dd></div>
+      <div><dt>Intelligence Index</dt><dd><span class="mono">41</span><span class="unit"> vs 36 for 1.0</span></dd></div>
+      <div><dt>Long-context premium</dt><dd><span class="mono">none</span><span class="unit"> at any length</span></dd></div>
+    </dl>
+  </section>
+
+  <!-- ══════════ 32K — THE JOB ══════════ -->
+  <section class="chapter" id="swarm" data-depth="32K" aria-labelledby="swarm-title">
+    <div class="chapter-head">
+      <p class="depth-tag">Depth 32K — the job</p>
+      <h2 id="swarm-title">One planner. A swarm that does the volume.</h2>
+      <p class="chapter-copy">Ember was never built to plan. In Meta&rsquo;s telling, a larger Muse model — Wonder or Spark — holds the plan, and Ember carries out the repeated steps: the subtask sent off hundreds of times a session, the tool call, the photo, the record. Pick a job and watch the node that would take it.</p>
+    </div>
+
+    <div class="swarm-grid">
+      <figure class="swarm-stage" aria-labelledby="swarm-caption">
+        <svg id="swarm-svg" viewBox="0 0 560 330" role="img" aria-label="Diagram: Muse Wonder plans at the top; sixteen Muse Ember workers below fan out to do the repeated work.">
+          <line class="swarm-link" x1="280" y1="86" x2="80" y2="170"></line>
+          <line class="swarm-link" x1="280" y1="86" x2="280" y2="170"></line>
+          <line class="swarm-link" x1="280" y1="86" x2="480" y2="170"></line>
+          <rect class="node-planner" x="170" y="18" width="220" height="68" rx="10"></rect>
+          <text class="node-title" x="280" y="48" text-anchor="middle">Muse Wonder</text>
+          <text class="node-sub" x="280" y="68" text-anchor="middle">plans · reasons · delegates</text>
+          <g id="swarm-workers" aria-hidden="true"></g>
+          <text class="node-sub swarm-count-label" x="280" y="318" text-anchor="middle" id="swarm-count-label">16 Ember workers lit</text>
+        </svg>
+        <figcaption id="swarm-caption" class="sr-only">One planner delegates to up to sixteen Ember sub-agents.</figcaption>
+      </figure>
+
+      <div class="swarm-panel">
+        <div class="task-list" role="group" aria-label="Jobs handed to Ember">
+          <button type="button" class="task-btn" data-task="0" aria-pressed="true">Port a Python lexer to Rust</button>
+          <button type="button" class="task-btn" data-task="1" aria-pressed="false">Caption 10,000 photos</button>
+          <button type="button" class="task-btn" data-task="2" aria-pressed="false">Extract fields from a long document</button>
+          <button type="button" class="task-btn" data-task="3" aria-pressed="false">Route &amp; classify at volume</button>
+        </div>
+        <div class="task-detail" aria-live="polite">
+          <h3 id="task-title">One agent, sixteen lexers, no planner in the loop</h3>
+          <p id="task-body">A single Muse Ember 1.1 agent ported 16 Pygments lexers from Python to Rust on its own — building its own Rust lexing engine, checker and benchmark — and passed all 62 held-out files. Against the 1.0 recipe it used 59% fewer input tokens and cost 96% less at list price: $0.24 against $5.78.</p>
+        </div>
+        <label class="workers-control" for="workers-range">
+          <span>Ember workers fanned out <output id="workers-output" for="workers-range">16</output> / 16</span>
+          <input type="range" id="workers-range" min="1" max="16" step="1" value="16">
+        </label>
+        <p class="fine-print">The sixteen-worker figure is Meta&rsquo;s published recipe: one prompt, sixteen copies of Ember 1.1 sorting a 10,000-photo collection at 75% lower cost, with no larger model in the loop.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 256K — THE INSTRUMENT ══════════ -->
+  <section class="chapter chapter-deep" id="descent" data-depth="256K" aria-labelledby="descent-title">
+    <div class="chapter-head">
+      <p class="depth-tag">Depth 256K — the instrument</p>
+      <h2 id="descent-title">Descend. Watch 1.0 climb and 1.1 stay put.</h2>
+      <p class="chapter-copy">Longer contexts used to tax every new token. Ember 1.1&rsquo;s more efficient architecture flattens that: at 256K tokens it costs about as much per generated token as 1.0 did at 48K. Drag the depth and read both lines.</p>
+    </div>
+
+    <div class="instrument">
+      <div class="instrument-chart-wrap">
+        <svg id="cost-chart" viewBox="0 0 680 380" role="img" aria-labelledby="cost-chart-title cost-chart-desc">
+          <title id="cost-chart-title">Relative cost per token as context grows, Muse Ember 1.0 against 1.1</title>
+          <desc id="cost-chart-desc">At 32K tokens both models sit near 1×. By 1M tokens, 1.0 has climbed past 11× while 1.1 stays under 2× on prefill.</desc>
+          <g id="cost-grid"></g>
+          <path id="line-10" class="chart-line line-compare" fill="none"></path>
+          <path id="line-11" class="chart-line line-accent" fill="none"></path>
+          <g id="cost-marker">
+            <circle id="marker-10" r="6"></circle>
+            <circle id="marker-11" r="7"></circle>
+          </g>
+          <g id="cost-labels"></g>
+        </svg>
+        <div class="chart-legend" aria-hidden="true">
+          <span><i class="swatch swatch-accent"></i>Ember 1.1</span>
+          <span><i class="swatch swatch-compare"></i>Ember 1.0</span>
+          <span class="legend-note">relative cost per token · 1.0 at 32K = 1×</span>
+        </div>
+      </div>
+
+      <div class="instrument-readout">
+        <p class="readout-context"><span id="readout-context" class="mono">1M</span><span class="readout-context-unit"> tokens of context</span></p>
+        <dl class="readout-rows">
+          <div class="readout-row readout-row-accent">
+            <dt>Ember 1.1 <span id="readout-mode-11">prefill</span></dt>
+            <dd class="mono"><span id="readout-11">1.9</span>×</dd>
+          </div>
+          <div class="readout-row readout-row-compare">
+            <dt>Ember 1.0 <span id="readout-mode-10">prefill</span></dt>
+            <dd class="mono"><span id="readout-10">11.9</span>×</dd>
+          </div>
+        </dl>
+        <p class="readout-verdict" id="readout-verdict" aria-live="polite">At 1M tokens, 1.0 costs 6.3× more per token than 1.1.</p>
+
+        <div class="instrument-controls">
+          <div class="mode-toggle" role="group" aria-label="Token kind">
+            <button type="button" id="mode-prefill" aria-pressed="true">Input tokens</button>
+            <button type="button" id="mode-decode" aria-pressed="false">Output tokens</button>
+          </div>
+          <label class="depth-slider" for="depth-range">
+            <span class="sr-only">Context depth in tokens</span>
+            <input type="range" id="depth-range" min="0" max="6" step="1" value="6" aria-describedby="depth-steps-label">
+          </label>
+          <div class="depth-steps" id="depth-steps-label" aria-hidden="true">
+            <span>32K</span><span>48K</span><span>64K</span><span>128K</span><span>256K</span><span>512K</span><span>1M</span>
+          </div>
+        </div>
+        <p class="fine-print">Relative cost is estimated from measured serving throughput per GPU (Meta). Pricing is separate — and flat: $0.07 per million input tokens at every context length, with cached input cut 50% to $0.002.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 512K — BENCHMARKS ══════════ -->
+  <section class="chapter" id="benchmarks" data-depth="512K" aria-labelledby="benchmarks-title">
+    <div class="chapter-head">
+      <p class="depth-tag">Depth 512K — the evidence</p>
+      <h2 id="benchmarks-title">Higher scores. Lower line on the chart.</h2>
+      <p class="chapter-copy">Meta&rsquo;s published table puts Ember 1.1 ahead of 1.0 — and ahead of Claude Haiku 5.5 and GPT-6 Luna — on most agent, coding and multimodal measures at max reasoning. Not all of them. FrontierCode stays in, Haiku&rsquo;s lead and all.</p>
+    </div>
+
+    <div class="bench-tabs" role="group" aria-label="Benchmark families">
+      <button type="button" class="bench-tab" data-family="agents" aria-pressed="true">Agents</button>
+      <button type="button" class="bench-tab" data-family="coding" aria-pressed="false">Coding</button>
+      <button type="button" class="bench-tab" data-family="multimodal" aria-pressed="false">Multimodal</button>
+      <button type="button" class="bench-tab" data-family="general" aria-pressed="false">General</button>
+    </div>
+    <ul class="bench-legend" aria-label="Models in each row">
+      <li><i class="swatch swatch-accent"></i>Ember 1.1</li>
+      <li><i class="swatch swatch-compare"></i>Ember 1.0</li>
+      <li><i class="swatch swatch-other"></i>Claude Haiku 5.5</li>
+      <li><i class="swatch swatch-other-dim"></i>GPT-6 Luna</li>
+    </ul>
+    <div id="bench-rows" class="bench-rows" aria-live="polite"></div>
+    <p class="fine-print">All models at max reasoning effort unless noted by Meta. Vendor-reported figures from Meta&rsquo;s 8 Dec 2026 evaluation table; Artificial Analysis Intelligence Index v5.0.2. Arena scores are Elo. OSWorld shows partial-credit reward. Full methodology: <a href="https://research.meta.ai/blog/muse-ember-1-1">research.meta.ai/blog/muse-ember-1-1</a>.</p>
+  </section>
+
+  <!-- ══════════ 768K — RECIPES ══════════ -->
+  <section class="chapter" id="recipes" data-depth="768K" aria-labelledby="recipes-title">
+    <div class="chapter-head">
+      <p class="depth-tag">Depth 768K — in practice</p>
+      <h2 id="recipes-title">Three recipes, run at list price.</h2>
+    </div>
+    <ol class="recipe-list">
+      <li class="recipe">
+        <p class="recipe-index mono">R·01</p>
+        <div>
+          <h3>Python to Rust, one small agent</h3>
+          <p>One Ember 1.1 agent ports 16 Pygments lexers to Rust — engine, checker, benchmark and all — passing 62 held-out files. The 1.0 version of this recipe needed a large planner plus 41 workers.</p>
+        </div>
+        <p class="recipe-figure"><span class="mono">$0.24</span> <span class="recipe-figure-sub">against $5.78 · 96% less · 59% fewer input tokens</span></p>
+      </li>
+      <li class="recipe">
+        <p class="recipe-index mono">R·02</p>
+        <div>
+          <h3>Sort 10,000 photos with sixteen copies</h3>
+          <p>One prompt in Muse Code: Ember 1.1 picks the albums, writes and tests the pipeline, then coordinates sixteen copies of itself to caption, rename and sort the collection.</p>
+        </div>
+        <p class="recipe-figure"><span class="mono">16×</span> <span class="recipe-figure-sub">parallel workers · 75% lower cost · no larger model in the loop</span></p>
+      </li>
+      <li class="recipe">
+        <p class="recipe-index mono">R·03</p>
+        <div>
+          <h3>Find one photo in a single prompt</h3>
+          <p>A short description of every photo in a 10,000-photo library — about 675K tokens — read in one pass. First answer in 12–14 seconds, against 49–52 for Ember 1.0 on the same questions.</p>
+        </div>
+        <p class="recipe-figure"><span class="mono">3.8×</span> <span class="recipe-figure-sub">sooner · 77% less at list price · no long-context premium</span></p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ══════════ 1M — BUILD ══════════ -->
+  <section class="chapter chapter-deep" id="build" data-depth="1M" aria-labelledby="build-title">
+    <div class="chapter-head">
+      <p class="depth-tag">Depth 1M — take it down to the bench</p>
+      <h2 id="build-title">One model ID change.</h2>
+      <p class="chapter-copy">Ember 1.1 accepts the same request body as the rest of the Muse family, through the Responses, Chat Completions or Messages endpoints. On the Meta Model API it is `muse-ember-1.1` — free through 15 December 2026, then $0.07 / $0.35 per million tokens in and out, $0.002 cached, no long-context premium.</p>
+    </div>
+
+    <div class="build-grid">
+      <div class="code-panel">
+        <div class="code-panel-head">
+          <span class="mono">first call — Responses API</span>
+          <button type="button" class="copy-btn" id="copy-btn" aria-describedby="copy-feedback">Copy</button>
+        </div>
+        <pre><code id="api-snippet">curl -X POST "https://api.meta.ai/v1/responses" \
+  -H "Authorization: Bearer $MODEL_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "model": "muse-ember-1.1",
+  "input": "Classify this support ticket as billing, bug, or feature request, and give a one-sentence reason: \"I was charged twice for my October invoice.\""
+}'</code></pre>
+        <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="spec-panel">
+        <dl class="spec-table">
+          <div><dt>Context window</dt><dd class="mono">1,048,576 tokens</dd></div>
+          <div><dt>Max output</dt><dd class="mono">524,288 tokens</dd></div>
+          <div><dt>Input</dt><dd>Text · image · video · audio · PDF</dd></div>
+          <div><dt>Output</dt><dd>Text</dd></div>
+          <div><dt>Reasoning effort</dt><dd class="mono">minimal → max</dd></div>
+          <div><dt>Input price</dt><dd class="mono">$0.07 / 1M tokens</dd></div>
+          <div><dt>Output price</dt><dd class="mono">$0.35 / 1M tokens</dd></div>
+          <div><dt>Cached input</dt><dd class="mono">$0.002 / 1M tokens</dd></div>
+        </dl>
+        <h3 class="spec-subhead">Also available through</h3>
+        <ul class="provider-list">
+          <li>Muse Code</li><li>Meta Model API</li><li>Google Cloud</li><li>Cloudflare</li>
+          <li>Oracle</li><li>OpenCode</li><li>OpenRouter</li><li>Vercel</li><li>Box</li>
+        </ul>
+        <p class="fine-print">Safety: evaluated under Meta&rsquo;s Superintelligence Scaling Framework and reported below its high-risk thresholds in chemical/biological, cybersecurity and loss-of-control areas after mitigation, with the same core safety training and guardrails as Meta&rsquo;s larger models.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p class="footer-word" aria-hidden="true">1M</p>
+  <div class="footer-cols">
+    <div>
+      <h2 class="footer-head">Sources</h2>
+      <ul class="source-list">
+        <li><a href="https://research.meta.ai/blog/muse-ember-1-1">Muse Ember 1.1: Pushing the Intelligence-Efficiency Frontier</a> — Meta AI Research, 8 Dec 2026</li>
+        <li><a href="https://dev.meta.ai/docs/muse-ember">Muse Ember — Meta Model API docs</a></li>
+        <li><a href="https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1">Build for everyday coding and agent workflows with Muse Ember 1.1</a> — Meta for Developers</li>
+        <li><a href="https://dev.meta.ai/docs/pricing-rate-limits">Pricing and rate limits</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-head">About this page</h2>
+      <p>Every figure above is as published by Meta on 8 December 2026, including the free-through-15-December window. This is an independent concept page built for demonstration — not affiliated with or endorsed by Meta. True depth: one million tokens.</p>
+    </div>
+  </div>
+  <p class="footer-base mono">Muse Ember 1.1 · the 1M seam · built in meta/ as plain HTML, CSS and JS</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
