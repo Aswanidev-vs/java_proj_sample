@@ -8,7 +8,7 @@ pipeline {
 
     environment {
         APP_IMAGE = 'java-webapp:latest'
-        APP_CONTAINER = 'java-app'
+        APP_CONTAINER = 'java-webapp'
         APP_PORT = '8080'
     }
 
@@ -52,11 +52,12 @@ pipeline {
 
                     docker rm -f "$APP_CONTAINER" 2>/dev/null || true
 
+                    # No -p here: nginx owns host 127.0.0.1:8080 and
+                    # proxies to this container over devops-lab.
                     docker run -d \
                         --name "$APP_CONTAINER" \
                         --network devops-lab \
                         --restart unless-stopped \
-                        -p 127.0.0.1:8080:8080 \
                         "$APP_IMAGE"
                 '''
             }
@@ -68,7 +69,7 @@ pipeline {
                     set -eu
 
                     for i in $(seq 1 30); do
-                        if curl -fsS http://java-app:8080/ > /dev/null; then
+                        if curl -fsS http://java-webapp:8080/ > /dev/null; then
                             echo "Application is responding!"
                             exit 0
                         fi

@@ -1,3 +1,8 @@
 **.DS_Store
 target
 .mimocode/
+
+# copied from meta/ at build time by maven-antrun-plugin
+src/main/webapp/index.html
+src/main/webapp/styles.css
+src/main/webapp/app.js

@@ -21,11 +21,29 @@ services:
       context: .
       dockerfile: Dockerfile.runtime
     image: java-webapp:latest
-    container_name: java-app
+    container_name: java-webapp
+    restart: unless-stopped
+
+    # No published ports: only the nginx proxy (127.0.0.1:8080 on the
+    # host) talks to this container, over the devops-lab network, where
+    # Docker DNS resolves the name "java-webapp".
+
+    networks:
+      - devops-lab
+
+  nginx:
+    image: nginx:alpine
+    container_name: java-webapp-nginx
     restart: unless-stopped
 
     ports:
       - "127.0.0.1:8080:8080"
+
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+
+    depends_on:
+      - java-app
 
     networks:
       - devops-lab

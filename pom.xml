@@ -53,6 +53,36 @@
         <artifactId>maven-war-plugin</artifactId>
         <version>3.3.0</version>
       </plugin>
+
+      <!-- Copies the static philosophy page from meta/ into
+           src/main/webapp during process-resources, so "mvn clean
+           package" (what Jenkins runs) produces a WAR serving it at /.
+           (Copying into target/ at prepare-package does NOT work: the
+           war plugin cleans that directory before packaging.)
+           The copied files are listed in .gitignore. -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-antrun-plugin</artifactId>
+        <version>3.1.0</version>
+        <executions>
+          <execution>
+            <id>copy-meta-frontend</id>
+            <phase>process-resources</phase>
+            <goals><goal>run</goal></goals>
+            <configuration>
+              <target>
+                <copy todir="${project.basedir}/src/main/webapp" overwrite="true">
+                  <fileset dir="${project.basedir}/meta">
+                    <include name="index.html"/>
+                    <include name="styles.css"/>
+                    <include name="app.js"/>
+                  </fileset>
+                </copy>
+              </target>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
     </plugins>
   </build>
 </project>
